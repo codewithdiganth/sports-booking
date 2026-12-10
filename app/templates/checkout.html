@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell checkout-shell">
+  <a class="back-link" href="{{ url_for('main.browse') }}">← Find another venue</a>
+  {% if expired %}
+  <div class="form-panel"><p class="eyebrow">HOLD EXPIRED</p><h1>This time is available again.</h1><p class="form-lede">Your 10-minute hold ended before checkout was completed.</p><a class="button button-dark" href="{{ url_for('main.court_availability', court_id=booking.court_id, date=booking.starts_at.date().isoformat()) }}">Choose another time →</a></div>
+  {% else %}
+  <div class="checkout-layout"><div class="form-panel"><p class="eyebrow">CHECKOUT</p><h1>Review your booking</h1><p class="form-lede">Confirm the details below before payment.</p><dl class="booking-summary"><div><dt>Venue</dt><dd>{{ booking.court.venue.name }}</dd></div><div><dt>Court</dt><dd>{{ booking.court.name }} · {{ booking.court.surface }}</dd></div><div><dt>Date</dt><dd>{{ booking.starts_at.strftime("%A, %d %B %Y") }}</dd></div><div><dt>Time</dt><dd>{{ booking.starts_at.strftime("%H:%M") }}–{{ booking.ends_at.strftime("%H:%M") }}</dd></div><div><dt>Booked by</dt><dd>{{ booking.customer.name }} · {{ booking.customer.email }}</dd></div><div class="summary-total"><dt>Total</dt><dd>£{{ "%.2f"|format(booking.total_amount) }}</dd></div></dl><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-dark checkout-button" type="submit">Continue to payment <span aria-hidden="true">→</span></button></form></div><aside class="checkout-aside"><span>BOOKING REFERENCE</span><strong>{{ booking.reference }}</strong><p>Hold expires {{ booking.hold_expires_at.strftime("%H:%M") if booking.hold_expires_at else "soon" }}.</p></aside></div>
+  {% endif %}
+</section>
+{% endblock %}

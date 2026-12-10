@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Booking assistant | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell assistant-shell"><div class="assistant-heading"><div><p class="eyebrow">COURT&FIELD ASSISTANT</p><h1>Need a hand?</h1><p>Ask about choosing a sport, getting ready to play, or finding your way through the booking process.</p></div><span class="assistant-spark" aria-hidden="true">✳</span></div>{% if not configured %}<p class="ai-not-configured" role="status">AI not configured. Add GEMINI_API_KEY to enable assistant responses. Booking and tracking still work normally.</p>{% endif %}<div class="assistant-panel"><label for="assistant-question">Your question</label><textarea id="assistant-question" maxlength="1200" rows="4" placeholder="What should I bring to an indoor badminton session?"></textarea><div class="assistant-controls"><span id="assistant-status" role="status">{% if configured %}Ready{% else %}AI not configured{% endif %}</span><button id="assistant-submit" class="button button-dark" type="button" {% if not configured %}disabled{% endif %}>Ask assistant <span aria-hidden="true">→</span></button></div><div id="assistant-answer" class="assistant-answer" aria-live="polite"></div></div></section>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<script src="{{ url_for('static', filename='assistant.js') }}" defer></script>
+{% endblock %}

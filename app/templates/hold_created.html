@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Time held | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell"><div class="confirmation-panel"><span class="confirmation-mark">✓</span><p class="eyebrow">TIME HELD FOR 10 MINUTES</p><h1>Your time is reserved.</h1><p>{{ booking.court.venue.name }} · {{ booking.court.name }}</p><p>{{ booking.starts_at.strftime("%A, %d %B %Y") }} at {{ booking.starts_at.strftime("%H:%M") }}</p><div class="reference-box"><span>BOOKING REFERENCE</span><strong>{{ booking.reference }}</strong></div><p class="muted-copy">Keep this reference for checkout and tracking. Continue to checkout to confirm your booking.</p><a class="button button-dark" href="{{ url_for('main.checkout', reference=booking.reference) }}">Continue to checkout <span aria-hidden="true">→</span></a></div></section>
+{% endblock %}

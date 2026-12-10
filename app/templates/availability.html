@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Choose a time | {{ court.venue.name }}{% endblock %}
+{% block content %}
+<section class="detail-shell availability-shell">
+  <a class="back-link" href="{{ url_for('main.venue_detail', slug=court.venue.slug) }}">← {{ court.venue.name }}</a>
+  <div class="availability-heading"><div><p class="eyebrow">{{ court.venue.sport }} · {{ court.name }}</p><h1>Choose a time</h1><p>{{ court.surface }} surface · £{{ "%.2f"|format(court.hourly_rate) }} per hour</p></div><form class="date-picker" method="get"><label for="date">PLAYING DATE</label><input id="date" type="date" name="date" min="{{ selected_date.isoformat() }}" value="{{ selected_date.isoformat() }}"><button class="button button-dark" type="submit">Update</button></form></div>
+  <div class="slot-panel"><div class="slot-panel-head"><h2>{{ selected_date.strftime("%A, %d %B %Y") }}</h2><span>1 hour per slot</span></div><div class="slot-grid">{% for slot in slots %}{% if slot.available %}<a class="slot-item slot-open" href="{{ url_for('main.create_hold', court_id=court.id, date=selected_date.isoformat(), start=slot.start) }}"><span>{{ slot.start }}</span><span>Reserve →</span></a>{% else %}<div class="slot-item slot-busy"><span>{{ slot.start }}</span><span>Booked</span></div>{% endif %}{% endfor %}</div></div>
+</section>
+{% endblock %}

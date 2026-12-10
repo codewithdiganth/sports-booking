@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Find a venue | Court & Field{% endblock %}
+{% block content %}
+<section class="catalog-hero">
+  <div class="hero-copy"><p class="eyebrow">YOUR NEXT GAME STARTS HERE</p><h1>Find your<br><span>playing ground.</span></h1><p class="hero-summary">Discover great local courts and pitches. Choose a time, bring your team, and get playing.</p></div>
+  <div class="hero-image" role="img" aria-label="Tennis court ready for play"><span class="image-caption">LOCAL SPACES. BIG ENERGY.</span></div>
+</section>
+<section class="catalog-section" aria-labelledby="venues-heading">
+  <div class="section-heading"><div><p class="eyebrow">PICK YOUR PLACE</p><h2 id="venues-heading">Venues near you</h2></div><span class="result-count">{{ venues|length }} places</span></div>
+  <form class="filter-bar" method="get" action="{{ url_for('main.browse') }}">
+    <label class="search-field"><span class="sr-only">Search venues or locations</span><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Venue or area"></label>
+    <label class="sport-select"><span class="sr-only">Filter by sport</span><select name="sport"><option value="">All sports</option>{% for sport in sports %}<option value="{{ sport }}" {% if selected_sport == sport %}selected{% endif %}>{{ sport }}</option>{% endfor %}</select></label>
+    <button class="button button-dark" type="submit">Search venues <span aria-hidden="true">→</span></button>
+  </form>
+  {% if venues %}
+  <div class="venue-grid">
+    {% for venue in venues %}
+    <article class="venue-card">
+      <a class="venue-photo" href="{{ url_for('main.venue_detail', slug=venue.slug) }}" style="--venue-image: url('{{ venue.image_url }}')"><span class="sport-tag">{{ venue.sport }}</span></a>
+      <div class="venue-info"><div class="venue-title-row"><h3><a href="{{ url_for('main.venue_detail', slug=venue.slug) }}">{{ venue.name }}</a></h3><span class="venue-arrow" aria-hidden="true">↗</span></div><p class="venue-location">{{ venue.address }}</p><p class="venue-description">{{ venue.description }}</p><div class="venue-bottom"><span>{{ venue.courts|length }} courts</span><a href="{{ url_for('main.venue_detail', slug=venue.slug) }}">View venue <span aria-hidden="true">→</span></a></div></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><span class="empty-mark">⌕</span><h3>No venues match those filters</h3><p>Try a different sport or search for another area.</p><a class="text-link" href="{{ url_for('main.browse') }}">Clear filters →</a></div>
+  {% endif %}
+</section>
+{% endblock %}

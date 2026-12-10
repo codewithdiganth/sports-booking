@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ status }} · {{ title }} | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell error-shell"><p class="eyebrow">{{ status }} · REQUEST STATUS</p><h1>{{ title }}</h1><p>{{ description }}</p><a class="button button-dark" href="{{ url_for('main.browse') }}">Return to venues <span aria-hidden="true">→</span></a></section>
+{% endblock %}

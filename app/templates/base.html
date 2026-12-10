@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Court & Field{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='accessibility.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.browse') }}"><span class="brand-mark">C</span><span>court<span class="brand-light">&field</span></span></a>
+    <nav aria-label="Main navigation"><a href="{{ url_for('main.browse') }}">Find a venue</a><a href="{{ url_for('main.assistant_page') }}">Assistant</a><a href="{{ url_for('main.track_booking') }}">Track booking</a><a href="{{ url_for('admin.dashboard') }}">Admin</a></nav>
+  </header>
+  {% with notices = get_flashed_messages(with_categories=true) %}{% if notices %}<div class="flash-stack">{% for category, notice in notices %}<p class="flash flash-{{ category }}">{{ notice }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+  <main id="main-content">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>court&field</span><span>Move more. Book easy.</span></footer>
+</body>
+</html>

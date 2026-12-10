@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{% if paid %}Booking receipt{% else %}Demo payment{% endif %} | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell payment-shell">
+  {% if paid %}
+  <div class="receipt-panel"><span class="confirmation-mark">✓</span><p class="eyebrow">DEMO PAYMENT COMPLETE</p><h1>Booking received.</h1><p class="form-lede">No real payment was taken. The venue will review your request.</p><div class="receipt-grid"><div><span>BOOKING ID</span><strong>{{ booking.reference }}</strong></div><div><span>STATUS</span><strong>Awaiting venue confirmation</strong></div><div><span>DATE & TIME</span><strong>{{ booking.starts_at.strftime("%d %b %Y · %H:%M") }}</strong></div><div><span>PAID</span><strong>£{{ "%.2f"|format(booking.total_amount) }} · demo</strong></div></div><div class="qr-receipt"><img src="{{ qr_code }}" alt="QR code for tracking booking {{ booking.reference }}"><p>Scan to open booking tracking. Use the same email entered at booking.</p></div><a class="button button-dark" href="{{ url_for('main.track_booking', reference=booking.reference) }}">Track this booking <span aria-hidden="true">→</span></a></div>
+  {% else %}
+  <div class="form-panel"><p class="eyebrow">LOCAL DEMO CHECKOUT</p><h1>Demo payment</h1><p class="form-lede">This is a local simulation. No card details are requested and no money will be charged.</p><div class="reference-box"><span>BOOKING REFERENCE</span><strong>{{ booking.reference }}</strong></div><div class="payment-amount"><span>Amount due</span><strong>£{{ "%.2f"|format(booking.total_amount) }}</strong></div><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-dark checkout-button" type="submit">Pay with demo payment <span aria-hidden="true">→</span></button></form></div>
+  {% endif %}
+</section>
+{% endblock %}

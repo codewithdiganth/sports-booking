@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ venue.name }} | Court & Field{% endblock %}
+{% block content %}
+<section class="detail-shell">
+  <a class="back-link" href="{{ url_for('main.browse') }}">← All venues</a>
+  <div class="detail-photo" style="--venue-image: url('{{ venue.image_url }}')"><span class="sport-tag">{{ venue.sport }}</span></div>
+  <div class="detail-heading"><div><p class="eyebrow">{{ venue.address }}</p><h1>{{ venue.name }}</h1><p>{{ venue.description }}</p></div><a class="button button-dark" href="#courts">Choose a court <span aria-hidden="true">↓</span></a></div>
+  <div id="courts" class="court-list"><div class="court-list-head"><h2>Courts at this venue</h2><span>{{ venue.courts|length }} available</span></div>
+    {% for court in venue.courts if court.is_active %}<article class="court-row"><div><h3>{{ court.name }}</h3><p>{{ court.surface }} surface</p></div><div class="court-price"><strong>£{{ "%.2f"|format(court.hourly_rate) }}</strong><span>per hour</span></div><a class="button button-outline" href="{{ url_for('main.court_availability', court_id=court.id) }}">See times <span aria-hidden="true">→</span></a></article>{% endfor %}
+  </div>
+</section>
+{% endblock %}
