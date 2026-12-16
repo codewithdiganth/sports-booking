@@ -1,5 +1,5 @@
 from app import create_app
-
+#to run
 app = create_app()
 
  
