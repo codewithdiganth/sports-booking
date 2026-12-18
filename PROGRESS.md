@@ -11,7 +11,7 @@
 - Assumption: active booking records are the source of truth for court availability.
 
 ## Phase 3 of 16: Local setup and seed data
-- Added idempotent demo venue/court seeding and an administrator creation CLI command.
+- Added idempotent demo venue/court seeding and an administrator creation CLI command. 
 - Verified repeat seeding adds no duplicates and admin passwords are hashed.
 - Added pytest coverage for both CLI commands.
 - Assumption: sample imagery may load from public Unsplash URLs; the core app remains local and free.
