@@ -5,3 +5,4 @@ instance/
 *.py[cod]
 *.db
 .env
+ 
