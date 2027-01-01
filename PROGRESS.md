@@ -10,7 +10,7 @@
 - Tested by creating all model tables in the isolated SQLite test database.
 - Assumption: active booking records are the source of truth for court availability.
 
-## Phase 3 of 16: Local setup and seed data
+## Phase 3 of 16: Local setup and seed data 
 - Added idempotent demo venue/court seeding and an administrator creation CLI command. 
 - Verified repeat seeding adds no duplicates and admin passwords are hashed.
 - Added pytest coverage for both CLI commands.
